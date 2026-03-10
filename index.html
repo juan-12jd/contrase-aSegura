@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Habilidades Digitales</title>
+    <link rel="icon" type="image/png" href="image (1).png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "monster-green": "#4ade80",
+                        "monster-blue": "#60a5fa",
+                        "monster-purple": "#a78bfa",
+                        "monster-pink": "#f472b6",
+                        "soft-bg": "#f0f4ff",
+                    },
+                    fontFamily: {
+                        "sans": ["Quicksand", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+    /* ... otros estilos ... */
+
+    /* Estilo para el logo más grande y refinado */
+    .brand-logo {
+        @apply fixed top-8 left-8 w-48 md:w-64 opacity-80 hover:opacity-100 transition-all duration-300 z-50;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.05));
+    }
+</style>
+
+<div class="brand-logo">
+    <img src="LOG C LAB.png" alt="Conexión Lab Logo" class="w-full h-auto object-contain">
+</div>
+</head>
+<body class="bg-soft-bg min-h-screen font-sans flex flex-col items-center justify-center p-6">
+
+<div class="brand-logo">
+    <img src="LOG C LAB.png" alt="Conexión Lab Logo" class="w-full h-auto object-contain">
+</div>
+
+<div class="max-w-4xl w-full flex flex-col items-center gap-10">
+    <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-2">Habilidades Digitales</h1>
+        <p class="text-slate-500 text-xl">¡Entrena a tu Guardián!</p>
+    </div>
+
+    <div class="relative w-full max-w-2xl">
+        <input class="w-full h-20 text-3xl text-center font-bold rounded-3xl border-8 border-white shadow-xl focus:border-monster-blue focus:ring-0 transition-all text-slate-700 placeholder:text-slate-200 pr-16" 
+           id="password-input" 
+           placeholder="Escribe tu clave aquí..." 
+           type="password"/>
+        <button type="button" id="toggle-password" class="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 hover:text-monster-blue transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-4xl" id="eye-icon">visibility</span>
+        </button>
+    </div>
+
+    <div class="relative w-80 h-80 flex items-center justify-center" id="monster-world">
+        <div id="state-weak" class="monster-state flex flex-col items-center">
+            <div class="gif-container border-pink-400">
+                <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3FiYWlydjE2dWUwb3E0em9mMTcwOGphZHc3NnJ4aDF4bGxsN2RwaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/aRG50ZepFNMuk/giphy.gif" alt="Flaco">
+            </div>
+            <p class="mt-6 text-2xl font-black text-pink-600 uppercase">¡Muy débil!</p>
+        </div>
+
+        <div id="state-medium" class="monster-state hidden flex-col items-center">
+            <div class="gif-container border-blue-400">
+                <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDU1aDg2b2x4aXJjbjI1cHFvaHdnYjBpOW9hYTlxdDQyeG0wazV2NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/jUwpNzg9IcyrK/giphy.gif" alt="Normal">
+            </div>
+            <p class="mt-6 text-2xl font-black text-blue-600 uppercase">¡Mejorando!</p>
+        </div>
+
+        <div id="state-strong" class="monster-state hidden flex-col items-center">
+            <div class="gif-container border-green-500">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZ3bmZpZzR6eXN6bmZ6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKVUn7iM8FMEU24/giphy.gif" alt="Fuerte">
+            </div>
+            <p class="mt-6 text-3xl font-black text-green-600 uppercase tracking-tighter">¡SÚPER FUERTE!</p>
+        </div>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-8">
+        <div class="flex flex-col items-center gap-3" id="achieve-caps">
+            <div class="achievement-icon w-20 h-20 rounded-full bg-white shadow-lg flex items-center justify-center border-4 border-slate-100">
+                <span class="material-symbols-outlined text-4xl text-slate-300">match_case</span>
+            </div>
+            <span class="text-sm font-bold text-slate-600">MAYÚSCULAS</span>
+        </div>
+        <div class="flex flex-col items-center gap-3" id="achieve-nums">
+            <div class="achievement-icon w-20 h-20 rounded-full bg-white shadow-lg flex items-center justify-center border-4 border-slate-100">
+                <span class="material-symbols-outlined text-4xl text-slate-300">123</span>
+            </div>
+            <span class="text-sm font-bold text-slate-600">NÚMEROS</span>
+        </div>
+        <div class="flex flex-col items-center gap-3" id="achieve-syms">
+            <div class="achievement-icon w-20 h-20 rounded-full bg-white shadow-lg flex items-center justify-center border-4 border-slate-100">
+                <span class="material-symbols-outlined text-4xl text-slate-300">alternate_email</span>
+            </div>
+            <span class="text-sm font-bold text-slate-600">SÍMBOLOS</span>
+        </div>
+    </div>
+
+    <div class="w-full max-w-2xl bg-white/80 backdrop-blur-sm p-5 rounded-3xl border-2 border-white shadow-sm flex items-center gap-4">
+        <div class="w-12 h-12 bg-yellow-400 rounded-xl flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-white text-2xl">lightbulb</span>
+        </div>
+        <p id="hint-text" class="text-slate-700 font-medium italic">
+            Prueba a escribir algo largo para empezar...
+        </p>
+    </div>
+</div>
+
+<script>
+    // Lógica para mostrar/ocultar contraseña
+    const toggleBtn = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password-input');
+    const eyeIcon = document.getElementById('eye-icon');
+
+    toggleBtn.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        eyeIcon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+    });
+
+    const input = document.getElementById('password-input');
+
+    input.addEventListener('input', (e) => {
+        const val = e.target.value;
+        let score = 0;
+
+        // Validaciones
+        const hasCaps = /[A-Z]/.test(val);
+        const hasNums = /[0-9]/.test(val);
+        const hasSyms = /[^A-Za-z0-9]/.test(val);
+        const isLong = val.length >= 8;
+
+        // Iluminar iconos de logros
+        toggleAchievement('achieve-caps', hasCaps, 'text-monster-purple', 'border-monster-purple');
+        toggleAchievement('achieve-nums', hasNums, 'text-monster-blue', 'border-monster-blue');
+        toggleAchievement('achieve-syms', hasSyms, 'text-monster-pink', 'border-monster-pink');
+
+        // Cálculo de fuerza del guardián
+        if (val.length > 0) score++; 
+        if (isLong) score++;
+        if (hasCaps) score++;
+        if (hasNums) score++;
+        if (hasSyms) score++;
+
+        updateMonster(score);
+        updateHint(hasCaps, hasNums, hasSyms, isLong);
+    });
+
+    // Función mejorada para iluminar
+    function toggleAchievement(id, active, textColor, borderColor) {
+        const container = document.getElementById(id);
+        const iconCircle = container.querySelector('.achievement-icon');
+        const iconSpan = container.querySelector('.material-symbols-outlined');
+
+        if (active) {
+            iconCircle.classList.replace('border-slate-100', borderColor);
+            iconSpan.classList.replace('text-slate-300', textColor);
+            iconCircle.classList.add('shadow-md', 'scale-110'); // Efecto de iluminación/zoom
+        } else {
+            // Volver al estado gris original
+            iconCircle.className = "achievement-icon w-20 h-20 rounded-full bg-white shadow-lg flex items-center justify-center border-4 border-slate-100 transition-all duration-300";
+            iconSpan.className = "material-symbols-outlined text-4xl text-slate-300 transition-colors";
+        }
+    }
+
+    function updateMonster(score) {
+        const weak = document.getElementById('state-weak');
+        const medium = document.getElementById('state-medium');
+        const strong = document.getElementById('state-strong');
+
+        [weak, medium, strong].forEach(s => {
+            s.classList.add('hidden');
+            s.classList.remove('flex');
+        });
+
+        if (score <= 2) {
+            weak.classList.remove('hidden');
+            weak.classList.add('flex');
+        } else if (score <= 4) {
+            medium.classList.remove('hidden');
+            medium.classList.add('flex');
+        } else {
+            strong.classList.remove('hidden');
+            strong.classList.add('flex');
+        }
+    }
+
+    function updateHint(caps, nums, syms, long) {
+        const hintEl = document.getElementById('hint-text');
+        if (!long) hintEl.innerText = "¡Hazla más larga! (Mínimo 8 letras)";
+        else if (!caps) hintEl.innerText = "¡Pon alguna letra en MAYÚSCULA!";
+        else if (!nums) hintEl.innerText = "¡Los números le dan fuerza!";
+        else if (!syms) hintEl.innerText = "¡Casi listo! Solo falta un símbolo (@, #, $)";
+        else hintEl.innerText = "¡Increíble! Tu guardián es ahora un atleta olímpico.";
+    }
+</script>
+
+</body>
+<footer class="w-full mt-auto py-10 border-t border-slate-200 bg-white/30 backdrop-blur-sm">
+    <div class="w-full flex flex-col items-center gap-6">
+        <p class="text-slate-400 font-bold uppercase tracking-[0.2em] text-sm">NUESTRAS REDES SOCIALES</p>
+        
+        <div class="flex flex-wrap justify-between items-center gap-4 px-10 w-full max-w-screen-2xl">
+            <a href="https://conexionlab.net/bo" target="_blank" class="social-card px-6 py-3 flex flex-col items-center gap-2">
+                <span class="material-symbols-outlined text-4xl text-monster-blue">language</span>
+                <span class="font-bold text-slate-700 text-lg">ConexionLab</span>
+            </a>
+
+            <a href="https://www.facebook.com/ConexionLabBolivia" target="_blank" class="social-card px-6 py-3 flex flex-col items-center gap-2">
+                <svg class="w-8 h-8 fill-[#1877F2]" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <span class="font-bold text-slate-700 text-lg">ConexiónLab</span>
+            </a>
+
+            <a href="https://www.instagram.com/conexion_lab/" target="_blank" class="social-card px-6 py-3 flex flex-col items-center gap-2">
+                <svg class="w-8 h-8 fill-[#E4405F]" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span class="font-bold text-slate-700 text-lg">conexion_lab</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@conexionlab?lang=es" target="_blank" class="social-card px-6 py-3 flex flex-col items-center gap-2">
+                <svg class="w-8 h-8 fill-black" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.86-.6-4.12-1.31a8.117 8.117 0 0 1-1.26-.84V16.5a8.106 8.106 0 0 1-2.99 6.35c-1.57 1.23-3.55 1.93-5.54 1.95-2.01.02-4.04-.6-5.64-1.81-1.62-1.22-2.73-3.1-3.03-5.1-.34-2.25.17-4.63 1.46-6.52 1.3-1.92 3.42-3.32 5.7-3.76.12-.02.24-.03.35-.05v4.08c-.12.02-.24.04-.36.07a4.135 4.135 0 0 0-3.23 3.6c-.1 1.34.44 2.69 1.48 3.53.92.75 2.13 1.12 3.32 1.05a4.108 4.108 0 0 0 3.73-3.12c.1-.47.14-.96.14-1.44V0l.13.02z"/></svg>
+                <span class="font-bold text-slate-700 text-lg">conexionlab</span>
+            </a>
+
+            <a href="https://www.youtube.com/channel/UCqtQ_h8UXeAZm_7kqdY1fjA" target="_blank" class="social-card px-6 py-3 flex flex-col items-center gap-2">
+                <svg class="w-8 h-8 fill-[#FF0000]" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span class="font-bold text-slate-700 text-lg">ConexiónLab</span>
+            </a>
+        </div>
+        
+        <p class="text-xs text-slate-900">© 2026 Conexión Lab.</p>
+    </div>
+</footer>
+</html>
